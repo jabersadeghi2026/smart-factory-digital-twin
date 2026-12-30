@@ -1072,6 +1072,224 @@
 }
 @media (max-width: 640px) { .eng-view.is-3d .eng-hint { display: none; } }
 
+
+/* ===== مسیر یادگیری علم داده ===== */
+.learn-doors { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-block:1.2rem; }
+@media (max-width:720px){ .learn-doors{grid-template-columns:1fr;} }
+.door { text-align:start; border-radius:var(--radius); padding:1.2rem 1.3rem; border:1px solid var(--line);
+  background:linear-gradient(160deg, rgba(255,122,26,.16), rgba(13,29,45,.95) 55%); color:var(--ink);
+  display:flex; flex-direction:column; gap:.35rem; min-block-size:132px; transition:border-color .2s, transform .2s; }
+.door.map-door { background:linear-gradient(160deg, rgba(93,185,220,.16), rgba(13,29,45,.95) 55%); }
+.door:hover { border-color:var(--molten2); transform:translateY(-2px); }
+.door .door-k { font-size:.82rem; font-weight:800; color:var(--molten2); }
+.door.map-door .door-k { color:var(--steel); }
+.door .door-t { font-size:1.35rem; font-weight:900; line-height:1.4; }
+.door .door-d { color:var(--ink2); font-size:.93rem; }
+.door .door-go { margin-block-start:auto; font-weight:900; color:var(--molten2); }
+.door.map-door .door-go { color:var(--steel); }
+
+.learn-path { margin-block:1.4rem 2rem; scroll-margin-block-start:90px; }
+.learn-head { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; margin-block-end:1rem; }
+.learn-head h2 { font-size:clamp(1.35rem,1.1rem+1.2vw,1.9rem); font-weight:900; }
+.learn-head h2 .accent { color:var(--molten2); }
+.learn-head .sub { color:var(--ink2); inline-size:100%; }
+.progress-box { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; inline-size:100%;
+  background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+  border-radius:var(--radius); padding:.9rem 1.1rem; }
+.progress-box .pb-item { display:flex; flex-direction:column; }
+.progress-box .pb-label { font-size:.78rem; color:var(--ink3); font-weight:800; }
+.progress-box .pb-value { font-size:1.25rem; font-weight:900; line-height:1.4; }
+.progress-box .pb-value.hot { color:var(--molten2); }
+.progress-track { flex:1 1 180px; block-size:12px; border-radius:999px; background:rgba(8,19,30,.7);
+  border:1px solid var(--line-soft); overflow:hidden; }
+.progress-fill { block-size:100%; inline-size:0; border-radius:999px;
+  background:linear-gradient(90deg,var(--steel-deep),var(--ok)); transition:inline-size .5s; }
+.btn { min-block-size:46px; padding:.55rem 1.2rem; border-radius:11px; font-weight:900; font-size:.98rem;
+  background:linear-gradient(180deg,#ff8a33,#e8640c); color:#fff; box-shadow:0 6px 18px rgba(255,122,26,.25); }
+.btn:hover { filter:brightness(1.07); }
+.btn.ghost { background:var(--panel2); border:1px solid var(--line); color:var(--ink); box-shadow:none; }
+.btn.danger-ghost { background:transparent; border:1px solid rgba(229,72,77,.55); color:#ff9a9e; box-shadow:none; }
+.btn[disabled] { opacity:.45; cursor:not-allowed; }
+
+.lesson-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; margin-block-start:1rem; }
+@media (max-width:560px){ .lesson-grid{grid-template-columns:1fr;} }
+.lesson-card { text-align:start; inline-size:100%; display:flex; flex-direction:column; gap:.45rem;
+  background:linear-gradient(165deg, rgba(21,44,66,.88), rgba(11,24,38,.94));
+  border:1px solid rgba(93,185,220,.2); border-radius:var(--radius); padding:1.05rem 1.15rem; color:var(--ink);
+  transition:border-color .2s, transform .2s; }
+.lesson-card:hover:not(.locked) { border-color:var(--molten2); transform:translateY(-2px); }
+.lesson-card.locked { opacity:.55; cursor:not-allowed; }
+.lesson-card.current { border-color:var(--molten); box-shadow:var(--glow-molten); }
+.lesson-card.done { border-color:rgba(52,211,165,.55); }
+.lc-top { display:flex; align-items:center; gap:.7rem; }
+.lc-num { inline-size:40px; block-size:40px; flex:none; display:grid; place-items:center; border-radius:50%;
+  background:var(--steel-deep); color:#fff; font-weight:900; font-size:1.1rem; }
+.lesson-card.done .lc-num { background:#128a68; }
+.lesson-card.current .lc-num { background:linear-gradient(180deg,#ff8a33,#e8640c); }
+.lc-status { margin-inline-start:auto; font-size:.8rem; font-weight:900; padding:.15rem .7rem; border-radius:999px; border:1px solid; }
+.lc-status.done { color:var(--ok); border-color:var(--ok); }
+.lc-status.current { color:var(--molten2); border-color:var(--molten2); }
+.lc-status.locked { color:var(--ink3); border-color:var(--line); }
+.lesson-card h3 { font-size:1.12rem; font-weight:900; line-height:1.5; }
+.lc-example { color:var(--ink2); font-size:.92rem; }
+.lc-meta { display:flex; flex-wrap:wrap; gap:.4rem 1rem; color:var(--ink3); font-size:.84rem; font-weight:700; margin-block-start:auto; }
+.lc-stars { color:var(--warn); letter-spacing:.15em; }
+.lc-stars .off { color:var(--line); }
+.lc-points { color:var(--molten2); }
+
+.cert-banner { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-block-start:1rem;
+  border:1px solid rgba(247,189,69,.6); background:linear-gradient(160deg, rgba(247,189,69,.16), rgba(13,29,45,.95) 60%);
+  border-radius:var(--radius); padding:1.1rem 1.3rem; }
+.cert-banner h3 { font-size:1.2rem; font-weight:900; }
+.cert-banner p { color:var(--ink2); }
+
+.factory-map-head { margin-block:2rem .6rem; scroll-margin-block-start:90px; }
+.factory-map-head h2 { font-size:clamp(1.3rem,1.1rem+1vw,1.75rem); font-weight:900; }
+.factory-map-head h2 .accent { color:var(--molten2); }
+.factory-map-head p { color:var(--ink2); margin-block-start:.3rem; }
+
+/* قفل بخش‌ها */
+.flow .step.locked { opacity:.5; }
+.flow .step .lock-ic { inline-size:13px; block-size:13px; flex:none; }
+.eng-view .zone.locked { opacity:.42; }
+.eng-view .zone.locked .zone-box { stroke-dasharray:6 5; }
+.zone-lock-txt { fill:#ffb25e; font-size:17px; font-weight:900; font-family:var(--font); }
+.s3-label.locked { opacity:.55; filter:grayscale(.7); }
+.s3-label .s3-lock { display:none; inline-size:12px; block-size:12px; flex:none; }
+.s3-label.locked .s3-lock { display:block; }
+
+/* صفحه درس و آزمون */
+#lessonView, #certView, #quizSection { display:none; }
+body[data-view="lesson"] #lessonView { display:block; }
+body[data-view="lesson"] #quizSection { display:block; }
+body[data-view="cert"] #certView { display:block; }
+body[data-view="section"] .learn-doors, body[data-view="section"] .learn-path,
+body[data-view="section"] .factory-map-head,
+body[data-view="lesson"] .plant-kpis, body[data-view="lesson"] .learn-doors,
+body[data-view="lesson"] .learn-path, body[data-view="lesson"] .factory-map-head,
+body[data-view="lesson"] #flowNav, body[data-view="lesson"] .eng-shell,
+body[data-view="lesson"] .trend-card, body[data-view="lesson"] .twin-ops,
+body[data-view="lesson"] footer,
+body[data-view="cert"] .plant-kpis, body[data-view="cert"] .learn-doors,
+body[data-view="cert"] .learn-path, body[data-view="cert"] .factory-map-head,
+body[data-view="cert"] #flowNav, body[data-view="cert"] .eng-shell,
+body[data-view="cert"] .trend-card, body[data-view="cert"] .twin-ops,
+body[data-view="cert"] footer { display:none !important; }
+body[data-view="lesson"] section.block[id^="module-"] { display:none; }
+body[data-view="lesson"][data-current-lesson="1"] #module-maintenance,
+body[data-view="lesson"][data-current-lesson="4"] #module-dri,
+body[data-view="lesson"][data-current-lesson="5"] #module-lf,
+body[data-view="lesson"][data-current-lesson="6"] #module-energy,
+body[data-view="lesson"][data-current-lesson="7"] #module-eaf,
+body[data-view="lesson"][data-current-lesson="8"] #module-planning,
+body[data-view="lesson"][data-current-lesson="9"] #module-cast { display:block; }
+body[data-view="cert"] section.block[id^="module-"] { display:none !important; }
+
+.lesson-head { margin-block:1.2rem 1rem; }
+.lesson-head .lh-meta { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; color:var(--ink3); font-weight:800; font-size:.88rem; margin-block-start:.4rem; }
+.lesson-head h2 { font-size:clamp(1.4rem,1.15rem+1.3vw,2rem); font-weight:900; }
+.lesson-head h2 .accent { color:var(--molten2); }
+.lesson-body { display:grid; gap:1rem; }
+.lesson-body .card p { color:var(--ink2); }
+.lesson-body .card ul { list-style:none; display:grid; gap:.45rem; margin-block-start:.6rem; }
+.lesson-body .card li { color:var(--ink2); padding-inline-start:1.1rem; position:relative; }
+.lesson-body .card li::before { content:""; position:absolute; inset-inline-start:0; inset-block-start:.62em;
+  inline-size:7px; block-size:7px; border-radius:50%; background:var(--molten); }
+.lesson-body .card li b, .lesson-body .card strong { color:var(--ink); }
+.lab-note { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem;
+  border:1px solid rgba(93,185,220,.4); background:rgba(43,116,150,.12);
+  border-radius:var(--radius); padding:1rem 1.2rem; }
+.lab-note p { color:var(--ink2); flex:1 1 260px; }
+.demo-box canvas { inline-size:100%; block-size:auto; display:block; background:rgba(8,19,30,.55);
+  border:1px solid var(--line-soft); border-radius:10px; }
+.dirty td.bad { color:#ff9a9e; font-weight:900; }
+.dirty td.fixed { color:var(--ok); font-weight:900; }
+.check-list { display:grid; gap:.55rem; margin-block-start:.7rem; }
+.check-item { text-align:start; display:flex; gap:.7rem; align-items:flex-start; inline-size:100%;
+  border:1px solid var(--line-soft); border-radius:11px; padding:.7rem .95rem; color:var(--ink2);
+  background:rgba(8,19,30,.45); font-size:.95rem; }
+.check-item .box { inline-size:22px; block-size:22px; flex:none; border-radius:6px; border:2px solid var(--steel);
+  display:grid; place-items:center; color:#fff; font-weight:900; font-size:.85rem; margin-block-start:.15rem; }
+.check-item.on { border-color:rgba(52,211,165,.6); color:var(--ink); }
+.check-item.on .box { background:#128a68; border-color:#128a68; }
+
+.quiz-card { margin-block-start:1rem; }
+.quiz-q { border:1px solid var(--line-soft); border-radius:12px; padding:1rem 1.1rem; margin-block-start:.9rem;
+  background:rgba(8,19,30,.4); }
+.quiz-q h4 { font-size:1.02rem; font-weight:900; margin-block-end:.7rem; }
+.quiz-opts { display:grid; gap:.55rem; }
+.quiz-opt { text-align:start; inline-size:100%; border:1px solid var(--line); border-radius:11px;
+  padding:.65rem .95rem; color:var(--ink); background:var(--panel2); font-size:.96rem; min-block-size:48px; }
+.quiz-opt:hover:not([disabled]) { border-color:var(--steel); }
+.quiz-opt.correct { border-color:var(--ok); background:rgba(52,211,165,.14); }
+.quiz-opt.wrong { border-color:var(--alert); background:rgba(229,72,77,.13); }
+.quiz-opt[disabled] { cursor:default; opacity:.85; }
+.quiz-fb { margin-block-start:.65rem; font-size:.92rem; border-radius:10px; padding:.55rem .9rem; display:none; }
+.quiz-fb.show { display:block; }
+.quiz-fb.ok { background:rgba(47,191,155,.1); border:1px solid rgba(47,191,155,.45); color:#b9ecdd; }
+.quiz-fb.bad { background:rgba(229,72,77,.1); border:1px solid rgba(229,72,77,.5); color:#ffc9cb; }
+.quiz-result { margin-block-start:1.1rem; border-radius:var(--radius); padding:1.1rem 1.25rem; display:none; }
+.quiz-result.show { display:block; }
+.quiz-result.pass { border:1px solid rgba(52,211,165,.6); background:rgba(52,211,165,.09); }
+.quiz-result.fail { border:1px solid rgba(247,189,69,.6); background:rgba(247,189,69,.08); }
+.quiz-result h3 { font-size:1.2rem; font-weight:900; margin-block-end:.35rem; }
+.quiz-result p { color:var(--ink2); }
+.quiz-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-block-start:.9rem; }
+
+/* گواهی */
+.cert-wrap { max-inline-size:880px; margin-inline:auto; padding-block:1.2rem 2rem; }
+.cert-form { display:flex; flex-wrap:wrap; gap:.7rem; align-items:end; margin-block-end:1.1rem; }
+.cert-form label { display:grid; gap:.35rem; font-weight:800; color:var(--ink2); flex:1 1 260px; }
+.cert-form input { min-block-size:50px; border-radius:11px; border:1px solid var(--line);
+  background:var(--panel2); color:var(--ink); padding:.55rem 1rem; font-size:1.05rem; }
+.certificate { position:relative; border-radius:18px; padding:clamp(1.4rem,4vw,2.6rem);
+  background:linear-gradient(165deg,#10263c 0%,#0a1a2b 55%,#0d2033 100%);
+  border:2px solid rgba(247,189,69,.75);
+  box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 0 6px rgba(247,189,69,.12); text-align:center; overflow:hidden; }
+.certificate::before { content:""; position:absolute; inset-block-start:0; inset-inline:0; block-size:8px;
+  background:linear-gradient(90deg,var(--steel-deep),var(--molten),var(--warn)); }
+.cert-k { color:var(--warn); font-weight:900; letter-spacing:.02em; }
+.certificate h2 { font-size:clamp(1.6rem,1.3rem+1.6vw,2.3rem); font-weight:900; margin-block:.4rem; }
+.cert-sub { color:var(--ink2); }
+.cert-name { font-size:clamp(1.5rem,1.2rem+1.4vw,2.1rem); font-weight:900; color:var(--molten2);
+  margin-block:1rem .2rem; min-block-size:1.5em; }
+.cert-line { inline-size:min(420px,80%); block-size:1px; margin-inline:auto;
+  background:linear-gradient(90deg,transparent,var(--warn),transparent); }
+.cert-text { color:var(--ink2); max-inline-size:38rem; margin:1rem auto 0; }
+.cert-stats { display:flex; flex-wrap:wrap; justify-content:center; gap:.8rem 2.4rem; margin-block-start:1.3rem; }
+.cert-stats .cs-label { font-size:.8rem; color:var(--ink3); font-weight:800; }
+.cert-stats .cs-value { font-size:1.3rem; font-weight:900; }
+.cert-lessons { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; margin-block-start:1.3rem; }
+.cert-lessons span { font-size:.82rem; font-weight:800; color:var(--ink2); border:1px solid var(--line-soft);
+  border-radius:999px; padding:.2rem .75rem; background:rgba(8,19,30,.5); }
+.cert-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 2rem;
+  margin-block-start:1.6rem; color:var(--ink3); font-size:.88rem; font-weight:700; }
+.cert-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-block-start:1.1rem; }
+
+/* پیام قفل و تأیید ریست */
+.lock-toast { position:fixed; inset-inline:1rem; inset-block-end:calc(1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  z-index:80; max-inline-size:560px; margin-inline:auto; display:none; align-items:center; gap:.9rem;
+  background:rgba(10,24,38,.97); border:1px solid var(--warn); border-radius:14px; padding:.85rem 1.1rem;
+  box-shadow:0 18px 44px rgba(0,0,0,.55); }
+.lock-toast.show { display:flex; }
+.lock-toast p { flex:1; font-weight:800; font-size:.95rem; }
+.lock-toast .btn { min-block-size:42px; padding:.4rem .95rem; }
+.modal-back { position:fixed; inset:0; z-index:90; display:none; place-items:center; padding:1rem;
+  background:rgba(3,8,14,.72); }
+.modal-back.show { display:grid; }
+.modal { max-inline-size:440px; inline-size:100%; background:var(--panel2); border:1px solid var(--line);
+  border-radius:16px; padding:1.4rem; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+.modal h3 { font-size:1.2rem; font-weight:900; margin-block-end:.5rem; }
+.modal p { color:var(--ink2); }
+.modal .quiz-actions { justify-content:flex-start; }
+
+@media print {
+  body * { visibility:hidden; }
+  .certificate, .certificate * { visibility:visible; }
+  .certificate { position:absolute; inset-block-start:0; inset-inline:0; box-shadow:none;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+
 </style>
 </head>
 <body data-view="overview" data-section="">
@@ -1117,7 +1335,6 @@
     </div>
   </div>
 
-  <nav class="flow" id="flowNav" aria-label="جریان تولید و بخش‌های کارخانه"></nav>
 
   <section class="eng-shell" id="engShell" aria-label="نمای مهندسی کارخانه و دوقلوهای تخصصی بخش‌ها">
     <div class="eng-head">
@@ -1139,7 +1356,7 @@
       </div>
     </div>
     <div class="eng-view" id="engView">
-      <div class="eng-hint" id="engHint">روی هر بخش کلیک کنید تا دوقلوی تخصصی همان بخش باز شود</div>
+      <div class="eng-hint" id="engHint">بخش باز با کلیک گشوده می‌شود؛ بخش قفل‌دار درس لازم برای بازشدنش را می‌گوید</div>
       <div id="scene3d" hidden>
         <div class="scene3d-loading" id="scene3dLoading">در حال ساخت نمای سه‌بعدی کارخانه…</div>
       </div>
@@ -1168,6 +1385,83 @@
       </aside>
     </div>
   </section>
+
+
+  <div class="learn-doors" aria-label="دو در ورودی آموزش و کارخانه">
+    <button type="button" class="door" id="doorLearn">
+      <span class="door-k">از اول تا آخر، قدم‌به‌قدم</span>
+      <span class="door-t">مسیر یادگیری علم داده</span>
+      <span class="door-d">ده درس کوتاه با مثال واقعی همین کارخانه؛ هر درس آزمون دارد و با قبولی، بخش مربوطه دوقلو باز می‌شود.</span>
+      <span class="door-go" id="doorLearnGo">شروع درس اول ←</span>
+    </button>
+    <button type="button" class="door map-door" id="doorMap">
+      <span class="door-k">مستقیم سراغ بخش خودتان</span>
+      <span class="door-t">نقشه کارخانه</span>
+      <span class="door-d">نمای زنده و دوقلوی هر بخش؛ بخش‌هایی که درسشان را گذرانده‌اید بازند و بقیه با درسشان باز می‌شوند.</span>
+      <span class="door-go">دیدن نقشه و بخش‌ها ←</span>
+    </button>
+  </div>
+
+  <section class="learn-path" id="learnPath" aria-label="مسیر ده‌درسی یادگیری علم داده">
+    <div class="learn-head">
+      <h2>مسیر یادگیری <span class="accent">—</span> علم داده روی صحنه کارخانه</h2>
+      <p class="sub">ترتیب درس‌ها را منطق یادگیری تعیین می‌کند، نه نقشه کارخانه. پایان هر درس یک آزمون کوتاه سناریویی است؛ با دست‌کم ۷۵٪ پاسخ درست (۳ از ۴) درس بعدی و بخش مربوطه دوقلو باز می‌شود.</p>
+      <div class="progress-box" id="progressBox"></div>
+    </div>
+    <div id="certBanner"></div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+  </section>
+
+  <section id="lessonView" aria-label="صفحه درس">
+    <div class="lesson-head">
+      <button type="button" class="eng-back" id="lessonBack">→ بازگشت به مسیر یادگیری</button>
+      <h2 id="lessonTitle"></h2>
+      <div class="lh-meta" id="lessonMeta"></div>
+    </div>
+    <div class="lesson-body" id="lessonBody"></div>
+  </section>
+
+  <section id="certView" aria-label="گواهی آموزشی">
+    <div class="cert-wrap">
+      <button type="button" class="eng-back" id="certBack">→ بازگشت به مسیر یادگیری</button>
+      <div class="cert-form" style="margin-block-start:1rem">
+        <label>نام و نام خانوادگی روی گواهی
+          <input type="text" id="certName" autocomplete="name" placeholder="نام و نام خانوادگی">
+        </label>
+        <button type="button" class="btn ghost" id="certApply">ثبت نام روی گواهی</button>
+      </div>
+      <div class="certificate" id="certificate">
+        <div class="cert-k">کارخانه هوشمند — دوقلوی دیجیتال آموزشی</div>
+        <h2>گواهی پایان مسیر علم داده</h2>
+        <p class="cert-sub">این گواهی به پاس گذراندن هر ده درس مسیر یادگیری علم داده و قبولی در آزمون همه درس‌ها صادر می‌شود.</p>
+        <div class="cert-name" id="certNameOut">—</div>
+        <div class="cert-line"></div>
+        <p class="cert-text">از شناخت داده و پاک‌سازی آن تا رگرسیون، درخت تصمیم، خوشه‌بندی، شبکه عصبی، بهینه‌سازی، سنجش مدل روی داده ندیده و تصمیم سازمانی — همه روی مسئله‌های واقعی کارخانه تختال فولادی.</p>
+        <div class="cert-stats">
+          <div><div class="cs-label">امتیاز نهایی</div><div class="cs-value num" id="certScore">—</div></div>
+          <div><div class="cs-label">ستاره‌ها</div><div class="cs-value num" id="certStars">—</div></div>
+          <div><div class="cs-label">سطح</div><div class="cs-value" id="certLevel">—</div></div>
+          <div><div class="cs-label">تاریخ صدور</div><div class="cs-value num" id="certDate">—</div></div>
+        </div>
+        <div class="cert-lessons" id="certLessons"></div>
+        <div class="cert-foot">
+          <span>مسیر ده‌درسی علم داده — کارخانه تختال فولادی</span>
+          <span>داده‌های آموزشی شبیه‌سازی‌شده‌اند</span>
+        </div>
+      </div>
+      <div class="cert-actions">
+        <button type="button" class="btn" id="certDownload">دانلود گواهی (فایل)</button>
+        <span style="align-self:center;color:var(--ink3);font-size:.9rem">برای چاپ، فایل دانلودشده را باز و از مرورگر چاپ کنید؛ همین صفحه هم چاپ تمیز دارد.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="factory-map-head" id="factoryMap">
+    <h2>نقشه کارخانه <span class="accent">—</span> صحنه و آزمایشگاه درس‌ها</h2>
+    <p>بخش‌های باز را مستقیم ببینید؛ بخش قفل‌دار با گذراندن درس مربوطه‌اش باز می‌شود. روی هر بخش در نمای سه‌بعدی بالا یا نقشه مهندسی هم می‌توانید بزنید.</p>
+  </div>
+
+  <nav class="flow" id="flowNav" aria-label="جریان تولید و بخش‌های کارخانه"></nav>
 
   <section class="trend-card" aria-label="روند زنده شاخص‌های کل کارخانه">
     <h3>روند زنده کارخانه <span class="accent">—</span> تولید، برق و عیب در ساعت‌های گذشته</h3>
@@ -2159,6 +2453,36 @@
     <div class="module-grid" id="moduleGrid"></div>
   </section>
 
+
+  <section class="block" id="quizSection" aria-label="آزمون پایان درس">
+    <div class="card quiz-card">
+      <h3 id="quizTitle">آزمون پایان درس</h3>
+      <p>چهار پرسش سناریویی از همان مثال کارخانه. روی هر پاسخ بزنید تا همان لحظه بازخورد بگیرید؛ با دست‌کم ۳ پاسخ درست از ۴ (۷۵٪) درس بعدی و بخش مربوطه دوقلو باز می‌شود.</p>
+      <div id="quizBody"></div>
+      <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+    </div>
+    <div class="section-back-wrap" style="display:block">
+      <button type="button" class="eng-back" id="lessonBack2">→ بازگشت به مسیر یادگیری</button>
+    </div>
+  </section>
+
+  <div class="lock-toast" id="lockToast" role="status" aria-live="polite">
+    <p id="lockToastText"></p>
+    <button type="button" class="btn" id="lockToastGo">رفتن به درس</button>
+    <button type="button" class="btn ghost" id="lockToastClose">بستن</button>
+  </div>
+
+  <div class="modal-back" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal">
+      <h3 id="resetTitle">شروع دوباره کل مسیر؟</h3>
+      <p>پیشرفت، امتیاز، ستاره‌ها و قفل همه بخش‌ها از اول شروع می‌شود و گواهی فعلی هم پاک می‌شود. این کار برگشت ندارد.</p>
+      <div class="quiz-actions">
+        <button type="button" class="btn" id="resetConfirm">بله، از اول شروع کن</button>
+        <button type="button" class="btn ghost" id="resetCancel">نه، ادامه می‌دهم</button>
+      </div>
+    </div>
+  </div>
+
   <div class="section-back-wrap">
     <button type="button" class="eng-back" id="sectionBack">→ بازگشت به نمای کلی کارخانه</button>
   </div>
@@ -2924,6 +3248,10 @@ function buildFlowNav() {
 }
 
 function selectArea(id, openTwinView) {
+  if (openTwinView && window.SmartLearn && SmartLearn.isAreaLocked(id)) {
+    SmartLearn.lockMessage(id);
+    return;
+  }
   selectedId = id;
   document.querySelectorAll("#flowNav [data-area]").forEach(function (btn) {
     btn.setAttribute("aria-pressed", btn.getAttribute("data-area") === id ? "true" : "false");
@@ -4953,7 +5281,7 @@ function showOverview(scroll) {
   $("engBack").hidden = true;
   $("engTitle").textContent = "نمای کلی کارخانه تختال فولادی";
   $("engEn").textContent = "Plant Overview · Engineering Layout";
-  $("engHint").textContent = "روی هر بخش کلیک کنید تا دوقلوی تخصصی همان بخش باز شود";
+  $("engHint").textContent = "بخش باز با کلیک گشوده می‌شود؛ بخش قفل‌دار درس لازم برای بازشدنش را می‌گوید";
   $("engSvg").innerHTML = overviewSvg(); liftLabels();
   $("engDesc").textContent = "";
   $("engKpis").innerHTML = kpiStripHtml([["dri", 0], ["eaf", 0], ["cast", 0], ["power", 0]]);
@@ -6831,6 +7159,8 @@ window.addEventListener("DOMContentLoaded", function () {
       ? (document.body.getAttribute("data-section") || "steel") : "overview";
   }
   function applyMode() {
+    const viewName = document.body.getAttribute("data-view");
+    if (viewName === "lesson" || viewName === "cert") { container.hidden = true; stopLoop(); return; }
     const key = currentKey();
     if (key !== lastKey) { mode = "3d"; lastKey = key; } /* سه‌بعدی پیش‌فرض هر صفحه */
     activeKey = key;
@@ -6844,8 +7174,8 @@ window.addEventListener("DOMContentLoaded", function () {
     const zoom = document.querySelector(".eng-zoom");
     if (zoom) zoom.style.display = show3d ? "none" : "";
     $id("engHint").textContent = overview
-      ? (show3d ? "نمای سه‌بعدی را بچرخانید و روی هر بخش کلیک کنید تا دوقلوی تخصصی همان بخش باز شود"
-                : "روی هر بخش کلیک کنید تا دوقلوی تخصصی همان بخش باز شود")
+      ? (show3d ? "نمای سه‌بعدی را بچرخانید؛ بخش باز با کلیک گشوده می‌شود و بخش قفل‌دار درس لازم برای بازشدنش را می‌گوید"
+                : "بخش باز با کلیک گشوده می‌شود؛ بخش قفل‌دار درس لازم برای بازشدنش را می‌گوید")
       : (show3d ? "نمای سه‌بعدی زیر سقف این بخش؛ «نقشه مهندسی» نمای دوبعدی است"
                 : "با + و − نقشه را بزرگ کنید؛ در حالت بزرگ، نقشه را بکشید");
     if (show3d) { scheduleScene(); if (sceneReady) activateScene(key); }
@@ -6858,7 +7188,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
   /* ---------- روند زنده کل کارخانه با Chart.js ---------- */
   function drawTrend() {
-    if (document.body.getAttribute("data-view") === "section") return;
+    if (document.body.getAttribute("data-view") !== "overview") return;
     if (typeof snapshots === "undefined" || !snapshots.length || !window.PlantChart) return;
     const rows = snapshots.slice(-90);
     const C = window.PlantChart.COLORS;
@@ -7512,7 +7842,9 @@ window.addEventListener("DOMContentLoaded", function () {
       btn.type = "button";
       btn.className = "s3-label";
       btn.setAttribute("aria-label", "باز کردن دوقلوی تخصصی " + a.name);
-      btn.innerHTML = '<span class="dot"></span>' + a.short + ' <span class="s3-val num"></span>';
+      btn.dataset.area = id;
+      btn.innerHTML = '<span class="dot"></span>' + a.short + ' <span class="s3-val num"></span>' +
+        '<svg class="s3-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
       btn.addEventListener("click", () => selectArea(id, true));
       btn.addEventListener("mouseenter", () => setHover(id));
       btn.addEventListener("mouseleave", () => setHover(null));
@@ -7529,7 +7861,23 @@ window.addEventListener("DOMContentLoaded", function () {
     areas3d.forEach((rec, id) => {
       const a = areaById[id];
       if (!a || !rec.label) return;
-      rec.label.className = "s3-label" + (a.status !== "ok" ? " " + a.status : "");
+      var locked3d = !!(window.SmartLearn && SmartLearn.isAreaLocked(id));
+      rec.label.className = "s3-label" + (a.status !== "ok" ? " " + a.status : "") + (locked3d ? " locked" : "");
+      if (rec._lockState !== locked3d && rec.group) {
+        rec._lockState = locked3d;
+        rec.group.traverse((o) => {
+          if (!o.material) return;
+          if (locked3d) {
+            if (!o.userData._origMat) o.userData._origMat = o.material;
+            const m = o.material.clone();
+            m.transparent = true; m.opacity = 0.36;
+            if (m.emissiveIntensity !== undefined) m.emissiveIntensity *= 0.25;
+            o.material = m;
+          } else if (o.userData._origMat) {
+            o.material = o.userData._origMat;
+          }
+        });
+      }
       const [ki, unit] = LABEL_VAL[id];
       rec.label.querySelector(".s3-val").textContent =
         faNum(a.state[ki].value, a.kpis[ki][4]) + " " + unit;
@@ -8807,6 +9155,759 @@ window.addEventListener("DOMContentLoaded", function () {
   }
 
   applyMode();
+})();
+</script>
+
+<script>
+"use strict";
+/* ================================================================
+   مسیر یادگیری علم داده — ستون فقرات آموزش؛ کارخانه صحنه و آزمایشگاه
+   پیشرفت تک‌کاربره روی همین دستگاه ذخیره می‌شود.
+   ================================================================ */
+var SmartLearn = (function () {
+  var STORE_KEY = "smartFactoryLearnV1";
+  var AREA_LESSON = { maintenance: 1, dri: 3, lf: 5, lab: 5, cast: 5,
+    power: 6, gases: 6, desal: 6, eaf: 7, planning: 8 };
+  var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+
+  var LESSONS = [
+  { n: 1, title: "داده چیست و از کجا می‌آید", example: "حسگرها و ثبت‌های کارخانه", minutes: 6, level: "شروع",
+    twin: "maintenance", twinName: "دوقلوی نگهداری و تعمیرات",
+    body: "<div class='card'><h3>داده یعنی ردّی که کارخانه از خودش جا می‌گذارد</h3>" +
+      "<p>هر عددی که از کارخانه ثبت می‌شود یک داده است: دمای گاز احیا، ارتعاش فن، زمان شروع ذوب، نتیجه آنالیز آزمایشگاه، حتی ساعت ثبت یک توقف. داده به‌خودی‌خود جواب نیست؛ ماده خام جواب است.</p>" +
+      "<p>داده از سه راه می‌آید: <strong>حسگر</strong> که خودش و پیوسته اندازه می‌گیرد (ترموکوپل، ارتعاش‌سنج)، <strong>ثبت انسانی</strong> که اپراتور وارد می‌کند (علت توقف، ساعت تعویض تاندیش) و <strong>نتیجه آزمایش</strong> که با تأخیر می‌رسد (آنالیز نمونه ذوب).</p>" +
+      "<ul><li><b>حسگر:</b> وسیله‌ای که یک کمیت فیزیکی مثل دما یا ارتعاش را به عدد تبدیل می‌کند.</li>" +
+      "<li><b>نمونه:</b> یک ردیف از داده؛ مثلاً مشخصات یک ذوب یا یک ساعت کار فن.</li>" +
+      "<li><b>عامل یا ویژگی:</b> هر ستون از نمونه؛ مثل دما، فشار و زمان.</li></ul></div>" +
+      "<div class='card'><h3>مثال کارخانه: فن غبارگیر</h3><p>روی فن غبارگیر فولادسازی حسگر ارتعاش و دما هست. هر ساعت یک نمونه ثبت می‌شود: ارتعاش، دمای یاتاقان و ساعت کار. همین سه ستون ساده، بعداً در همین درس به هشدار خرابی تبدیل می‌شود؛ در آزمایشگاه پایین همین صفحه.</p></div>",
+    quiz: [
+      { q: "دمای گاز احیا که هر دقیقه خودکار ثبت می‌شود، از کدام راه آمده است؟",
+        opts: ["ثبت انسانی اپراتور", "حسگر", "نتیجه آزمایشگاه", "حدس سرپرست شیفت"], a: 1,
+        why: "اندازه‌گیری پیوسته و خودکار کار حسگر است؛ انسان فقط علت‌ها و رویدادها را ثبت می‌کند." },
+      { q: "در جدول ذوب‌ها، هر ردیف مشخصات یک ذوب است. به هر ردیف چه می‌گوییم؟",
+        opts: ["عامل", "مدل", "نمونه", "خوشه"], a: 2,
+        why: "هر ردیف یک نمونه است و ستون‌هایش عامل‌های آن نمونه‌اند." },
+      { q: "نتیجه آنالیز نمونه ذوب معمولاً چه ویژگی‌ای دارد؟",
+        opts: ["همان لحظه و پیوسته می‌رسد", "با تأخیر می‌رسد ولی دقیق است", "اصلاً ثبت نمی‌شود", "فقط حدس است"], a: 1,
+        why: "آزمایشگاه دقیق است اما جوابش بعد از نمونه‌برداری می‌رسد؛ همین تأخیر دلیل پیش‌بینی است." },
+      { q: "کدام‌یک داده نیست؟",
+        opts: ["ساعت ثبت توقف خط", "ارتعاش فن در ساعت ۹", "احساس اپراتور که «امروز خط خوب نیست» بدون ثبت", "درجه فلزی‌شدن نمونه"], a: 2,
+        why: "تا وقتی چیزی ثبت نشود داده نیست؛ تجربه اپراتور وقتی ارزش داده‌ای پیدا می‌کند که ثبت شود." } ] },
+
+  { n: 2, title: "داده کثیف و گمشده", example: "توقف‌ها و ثبت ناقص ذوب", minutes: 7, level: "شروع",
+    twin: "maintenance", twinName: "دوقلوی نگهداری و تعمیرات",
+    body: "<div class='card'><h3>مدل روی داده کثیف، جواب کثیف می‌دهد</h3>" +
+      "<p>در کارخانه واقعی، داده تمیز تحویل نمی‌گیریم: حسگر قطع شده و چند ساعت خالی است، اپراتور علت توقف را ننوشته، دمای یک ذوب اشتباهی ۱۶۲۶۰ ثبت شده، یا یک ذوب دوبار ثبت شده است. به این‌ها می‌گوییم داده کثیف.</p>" +
+      "<p>پاک‌سازی یعنی قبل از هر مدل‌سازی، این ایرادها را پیدا و تکلیفشان را روشن کنیم: حذف ردیف خراب، پر کردن جای خالی با مقدار معقول، یا علامت‌گذاری برای بررسی. مهم این است که تصمیم پاک‌سازی آگاهانه و ثبت‌شده باشد، نه سلیقه‌ای.</p>" +
+      "<ul><li><b>داده گمشده:</b> جای خالی در جدول؛ مثل ساعت‌هایی که حسگر قطع بوده.</li>" +
+      "<li><b>داده پرت:</b> عددی که با بقیه نمی‌خواند؛ مثل دمای ۱۶۲۶۰ درجه که حتماً خطای ثبت است.</li>" +
+      "<li><b>ثبت تکراری:</b> یک رویداد که دوبار وارد شده و آمار را خراب می‌کند.</li></ul></div>" +
+      "<div class='card demo-box'><h3>خودتان پاک‌سازی کنید: ثبت ناقص چند ذوب</h3>" +
+      "<p>جدول زیر ثبت شش ذوب است. جاهای خالی و عدد پرت را ببینید، بعد دکمه پاک‌سازی را بزنید.</p>" +
+      "<div class='table-scroll' style='margin-block-start:.8rem'><table class='dirty'><thead><tr><th>ذوب</th><th>دمای پایان ذوب</th><th>زمان ذوب‌گیری</th><th>علت توقف</th></tr></thead><tbody id='dirtyBody'></tbody></table></div>" +
+      "<div class='quiz-actions'><button type='button' class='btn ghost' id='dirtyClean'>پاک‌سازی داده</button></div>" +
+      "<p id='dirtyMsg' style='margin-block-start:.7rem'></p></div>",
+    quiz: [
+      { q: "دمای پایان یک ذوب ۱۶۲۶۰ درجه ثبت شده است. این چیست و چه باید کرد؟",
+        opts: ["داده گمشده؛ با میانگین پر شود", "داده پرت و خطای ثبت؛ باید اصلاح یا حذف شود", "نشانه ذوب خیلی خوب است", "همان‌طور در مدل بماند"], a: 1,
+        why: "دمای مذاب حدود ۱۶۲۶ درجه است؛ یک صفر اضافه خطای ثبت است و مدل را گمراه می‌کند." },
+      { q: "حسگر ارتعاش فن سه ساعت قطع بوده و جدول خالی است. بهترین برخورد؟",
+        opts: ["صفر بنویسیم", "جای خالی را علامت بزنیم و در تحلیل کنار بگذاریم یا معقول پر کنیم", "کل داده فن را دور بیندازیم", "عدد ساعت قبل را بدون اطلاع تکرار کنیم"], a: 1,
+        why: "صفر یعنی فن خاموش بوده، که دروغ است. جای خالی باید آگاهانه و ثبت‌شده مدیریت شود." },
+      { q: "علت توقف نیمی از توقف‌های خط ثبت نشده است. پیامدش برای مدل چیست؟",
+        opts: ["مدل دقیق‌تر می‌شود", "مدل علت واقعی توقف‌ها را یاد نمی‌گیرد", "هیچ اثری ندارد", "فقط نمودار زشت می‌شود"], a: 1,
+        why: "مدل از همان چیزی یاد می‌گیرد که ثبت شده؛ علت ثبت‌نشده یعنی الگوی گمشده." },
+      { q: "یک ذوب دوبار با دو شماره ثبت شده است. این ایراد چه اثری دارد؟",
+        opts: ["آمار تولید و میانگین‌ها را جابه‌جا می‌کند", "سرعت خط را بالا می‌برد", "هیچ اثری ندارد", "دما را دقیق‌تر می‌کند"], a: 0,
+        why: "ثبت تکراری هم تولید را بیشتر نشان می‌دهد هم وزن آن ذوب را در آموزش مدل دو برابر می‌کند." } ] },
+
+  { n: 3, title: "دیدن الگو در داده", example: "نمودار و پراکندگی، با داده احیا", minutes: 7, level: "شروع",
+    twin: "dri", twinName: "دوقلوی احیای مستقیم",
+    body: "<div class='card'><h3>قبل از مدل، اول نگاه کنید</h3>" +
+      "<p>جدول هزار ردیفی را چشم نمی‌خواند، اما نمودار چرا. نمودار پراکندگی هر نمونه را یک نقطه می‌کند: مثلاً دمای گاز احیا روی محور افقی و درجه فلزی‌شدن روی محور عمودی. اگر نقطه‌ها یک نوار شیب‌دار بسازند، رابطه هست؛ اگر ابری بی‌شکل باشند، رابطه‌ای در کار نیست.</p>" +
+      "<p>دیدن الگو سه فایده دارد: رابطه‌های واقعی را پیدا می‌کنیم، داده پرت را با چشم می‌بینیم و قبل از هر مدل پیچیده‌ای می‌فهمیم اصلاً چیزی برای یاد گرفتن هست یا نه.</p>" +
+      "<ul><li><b>نمودار پراکندگی:</b> هر نمونه یک نقطه؛ برای دیدن رابطه دو عامل.</li>" +
+      "<li><b>همبستگی:</b> با هم بالا و پایین رفتن دو عامل؛ همبستگی به‌تنهایی علت را ثابت نمی‌کند.</li>" +
+      "<li><b>روند:</b> جهت کلی حرکت نقطه‌ها؛ همان چیزی که درس بعد به خط رگرسیون تبدیل می‌شود.</li></ul></div>" +
+      "<div class='card demo-box'><h3>پراکندگی نمونه‌های احیا</h3>" +
+      "<p>هر نقطه یک نمونه آهن اسفنجی است. خط روند را روشن کنید و ببینید با داغ‌تر شدن گاز، درجه فلزی‌شدن چه می‌شود.</p>" +
+      "<canvas id='scatterDemo' width='760' height='420' role='img' aria-label='نمودار پراکندگی دمای گاز احیا و درجه فلزی‌شدن نمونه‌ها'></canvas>" +
+      "<div class='quiz-actions'><button type='button' class='btn ghost' id='scatterTrend' aria-pressed='false'>نمایش خط روند</button></div>" +
+      "<p id='scatterMsg' style='margin-block-start:.7rem'></p></div>",
+    quiz: [
+      { q: "در پراکندگی دمای گاز و درجه فلزی‌شدن، نقطه‌ها نوار شیب‌دار رو به بالا ساخته‌اند. یعنی چه؟",
+        opts: ["رابطه‌ای نیست", "با داغ‌تر شدن گاز، درجه فلزی‌شدن گرایش به بالا رفتن دارد", "همه نمونه‌ها یکسان‌اند", "داده خراب است"], a: 1,
+        why: "نوار شیب‌دار یعنی دو عامل با هم حرکت می‌کنند؛ این همان الگویی است که مدل از آن یاد می‌گیرد." },
+      { q: "یک نقطه خیلی دور از بقیه افتاده است. اول چه حدسی می‌زنیم؟",
+        opts: ["حتماً کشف مهمی است", "احتمالاً داده پرت یا خطای ثبت است و باید بررسی شود", "باید همان‌طور بماند", "نمودار اشتباه کشیده شده"], a: 1,
+        why: "نقطه دورافتاده اول مظنون به خطای ثبت است؛ بررسی‌اش کار درس داده کثیف بود." },
+      { q: "مصرف برق و تولید تختال با هم بالا می‌روند. آیا برق علت تولید است؟",
+        opts: ["بله، همبستگی یعنی علت", "نه لزوماً؛ هر دو از برنامه تولید اثر می‌گیرند", "بله، چون نمودار این را می‌گوید", "نمی‌شود فهمید"], a: 1,
+        why: "همبستگی علت را ثابت نمی‌کند؛ عامل سومی مثل برنامه تولید می‌تواند هر دو را حرکت دهد." },
+      { q: "چرا قبل از ساخت مدل، نمودار می‌کشیم؟",
+        opts: ["برای زیبایی گزارش", "برای دیدن رابطه، داده پرت و اینکه اصلاً الگویی هست یا نه", "چون مدل بدون نمودار کار نمی‌کند", "برای پر کردن اسلاید"], a: 1,
+        why: "نگاه اول به داده جلوی مدل‌سازی روی داده خراب یا بی‌الگو را می‌گیرد." } ] },
+
+  { n: 4, title: "پیش‌بینی عدد — رگرسیون", example: "درجه فلزی شدن آهن اسفنجی", minutes: 9, level: "متوسط",
+    twin: "dri", twinName: "دوقلوی احیای مستقیم",
+    body: "<div class='card'><h3>از دیدن الگو تا گفتن عدد</h3>" +
+      "<p>در درس قبل دیدیم دمای گاز و درجه فلزی‌شدن با هم حرکت می‌کنند. رگرسیون همان نوار نقطه‌ها را به یک رابطه عددی تبدیل می‌کند تا برای شرایط امروز، یک عدد بگوید: درجه فلزی‌شدن پیش‌بینی‌شده.</p>" +
+      "<p>در آزمایشگاه پایین، ماژول احیا همین کار را با سه عامل انجام می‌دهد: دمای گاز، ترکیب گاز و زمان ماند. لغزنده‌ها را حرکت دهید و ببینید پیش‌بینی و سهم هر عامل چطور عوض می‌شود. دکمه «نمایش خطای هر نمونه» هم فاصله حدس مدل از عدد واقعی هر نمونه را نشان می‌دهد.</p>" +
+      "<ul><li><b>رگرسیون:</b> پیش‌بینی یک عدد پیوسته، مثل دما یا درصد.</li>" +
+      "<li><b>خطای معمول:</b> فاصله تیپیک حدس مدل از واقعیت؛ معیار اعتماد به عدد پیش‌بینی.</li>" +
+      "<li><b>سهم عامل:</b> هر عامل چقدر از تغییرات جواب را توضیح می‌دهد.</li></ul></div>",
+    quiz: [
+      { q: "کدام مسئله رگرسیون است؟",
+        opts: ["قبول یا برگشت ذوب", "پیش‌بینی درجه فلزی‌شدن به درصد", "گروه‌بندی روزها بر اساس مصرف", "چیدن توالی ذوب‌ها"], a: 1,
+        why: "جواب رگرسیون یک عدد است؛ قبول/برگشت دسته‌بندی است و توالی، بهینه‌سازی." },
+      { q: "مدل درجه فلزی‌شدن را ۹۲٫۴ پیش‌بینی کرده و خطای معمولش نیم واحد درصد است. تفسیر درست؟",
+        opts: ["عدد واقعی حتماً ۹۲٫۴ است", "عدد واقعی معمولاً نزدیک ۹۲٫۴ است، با فاصله تیپیک نیم واحد", "مدل بی‌فایده است", "باید صبر کنیم آزمایش بیاید"], a: 1,
+        why: "پیش‌بینی بدون خطا معنا ندارد؛ خطای معمول بازه اعتماد عملی عدد را می‌گوید." },
+      { q: "در ماژول احیا، دمای گاز را بالا بردیم و پیش‌بینی بهتر شد. این یعنی چه؟",
+        opts: ["مدل از سابقه یاد گرفته دمای بالاتر با احیای کامل‌تر همراه است", "مدل قانون فیزیک را کشف کرده", "هرچه دما بالاتر، همیشه و بدون حد بهتر است", "بقیه عامل‌ها بی‌اثرند"], a: 0,
+        why: "مدل رابطه آماری سابقه را می‌گوید، نه قانون طبیعت؛ بیرون از دامنه سابقه هم نباید به آن اعتماد کرد." },
+      { q: "خطای هر نمونه در نمودار چه چیزی را نشان می‌دهد؟",
+        opts: ["خطای اپراتور", "فاصله حدس مدل از عدد واقعی همان نمونه", "دمای گاز", "سرعت تولید"], a: 1,
+        why: "هر خط عمودی فاصله پیش‌بینی تا واقعیت است؛ مجموعشان کیفیت مدل را می‌سازد." } ] },
+
+  { n: 5, title: "دسته‌بندی و تصمیم — درخت تصمیم", example: "قبول یا برگشت نمونه آزمایشگاه", minutes: 9, level: "متوسط",
+    twin: "lf", twinName: "دوقلوی کوره پاتیلی",
+    body: "<div class='card'><h3>بعضی جواب‌ها عدد نیستند، تصمیم‌اند</h3>" +
+      "<p>ذوب قبول است یا برگشت؟ تختال سالم است یا عیب‌دار؟ این‌ها دسته‌بندی‌اند: مدل نمونه را در یک دسته می‌گذارد. درخت تصمیم این کار را با چند سؤال بله/نه انجام می‌دهد؛ مثل دستورالعمل دیواری اتاق کنترل، با این فرق که سؤال‌ها و حدهایش از سابقه یاد گرفته شده‌اند.</p>" +
+      "<p>در آزمایشگاه پایین، ماژول کوره پاتیلی و آزمایشگاه همین تصمیم را روی آنالیز ذوب تمرین می‌کند. حدهای کربن، گوگرد، فسفر و دما را جابه‌جا کنید و ببینید قبول اشتباه و برگشت اشتباه چطور جابه‌جا می‌شوند.</p>" +
+      "<ul><li><b>دسته‌بندی:</b> گذاشتن هر نمونه در یک دسته، مثل قبول یا برگشت.</li>" +
+      "<li><b>قبول اشتباه:</b> ذوب بد قبول شود؛ خطرناک‌ترین خطا، چون به مشتری می‌رسد.</li>" +
+      "<li><b>برگشت اشتباه:</b> ذوب خوب برگردد؛ هزینه و تأخیر دارد ولی خطرش کمتر است.</li></ul></div>",
+    quiz: [
+      { q: "مدل ذوبی را قبول کرده ولی آنالیز نهایی نشان می‌دهد گوگردش بالاست. این خطا چیست؟",
+        opts: ["برگشت اشتباه", "قبول اشتباه؛ خطرناک‌ترین خطا", "خطای معمول", "داده گمشده"], a: 1,
+        why: "قبول اشتباه یعنی محصول بد راهی مرحله بعد یا مشتری می‌شود؛ برای همین وزنش از برگشت اشتباه بیشتر است." },
+      { q: "حد گوگرد را سخت‌گیرانه‌تر کردیم. چه اتفاقی می‌افتد؟",
+        opts: ["قبول اشتباه کمتر و برگشت اشتباه بیشتر می‌شود", "هر دو خطا صفر می‌شود", "هیچ تغییری نمی‌کند", "مدل سریع‌تر می‌شود"], a: 0,
+        why: "سخت‌گیری خطای خطرناک را کم می‌کند اما ذوب‌های خوب بیشتری را هم برمی‌گرداند؛ این یک موازنه مدیریتی است." },
+      { q: "خوبی درخت تصمیم برای مدیر چیست؟",
+        opts: ["همیشه دقیق‌ترین مدل است", "مسیر تصمیمش دیده می‌شود و قابل توضیح است", "داده نمی‌خواهد", "خودش تصمیم را اجرا می‌کند"], a: 1,
+        why: "هر تصمیم از چند سؤال روشن می‌گذرد؛ مدیر می‌بیند چرا ذوب برگشته است." },
+      { q: "کدام مسئله دسته‌بندی است؟",
+        opts: ["پیش‌بینی دمای پایان ذوب", "سالم یا عیب‌دار بودن تختال", "پیش‌بینی مصرف برق فردا", "درجه فلزی‌شدن"], a: 1,
+        why: "جواب دسته است، نه عدد؛ بقیه پیش‌بینی عددند." } ] },
+
+  { n: 6, title: "پیدا کردن گروه‌های پنهان — خوشه‌بندی", example: "مصرف انرژی کارخانه", minutes: 8, level: "متوسط",
+    twin: "power", twinName: "دوقلوی انرژی و تأسیسات",
+    body: "<div class='card'><h3>وقتی برچسب نداریم، گروه‌ها را خود داده نشان می‌دهد</h3>" +
+      "<p>در درس‌های قبل جواب معلوم بود: درجه فلزی‌شدن یا قبول/برگشت. اما بعضی وقت‌ها برچسبی در کار نیست و فقط می‌خواهیم نمونه‌های شبیه هم را کنار هم ببینیم. خوشه‌بندی همین است: مدل خودش گروه‌ها را پیدا می‌کند.</p>" +
+      "<p>مثال کارخانه مصرف انرژی است: روزها بر اساس مصرف و پیک به چند رژیم کاری تقسیم می‌شوند؛ روز پرتولید، روز عادی و روز کم‌بار. در آزمایشگاه پایین، ماژول انرژی تعداد خوشه‌ها را عوض می‌کند و پیک فردا را هم از روی همین الگو پیش‌بینی می‌کند.</p>" +
+      "<ul><li><b>خوشه:</b> گروهی از نمونه‌های شبیه هم که مدل پیدا کرده، نه ما.</li>" +
+      "<li><b>بدون برچسب:</b> جواب از پیش معلوم نیست؛ ساختار را در خود داده می‌جوییم.</li>" +
+      "<li><b>تفسیر خوشه:</b> اسم و معنای هر گروه را انسان می‌گذارد، نه مدل.</li></ul></div>",
+    quiz: [
+      { q: "تفاوت خوشه‌بندی با دسته‌بندی درس قبل چیست؟",
+        opts: ["هیچ تفاوتی ندارد", "در خوشه‌بندی برچسب از پیش معلوم نیست و گروه‌ها را مدل پیدا می‌کند", "خوشه‌بندی فقط برای نمودار است", "دسته‌بندی داده نمی‌خواهد"], a: 1,
+        why: "دسته‌بندی از جواب‌های معلوم یاد می‌گیرد؛ خوشه‌بندی ساختار پنهان داده بی‌برچسب را نشان می‌دهد." },
+      { q: "روزها به سه خوشه مصرف تقسیم شدند. اسم «روز پرتولید» را چه کسی می‌گذارد؟",
+        opts: ["خود مدل", "انسان، با نگاه به مشخصات هر خوشه", "حسگر برق", "کسی نمی‌گذارد"], a: 1,
+        why: "مدل گروه را پیدا می‌کند؛ معنا و اسم گروه تفسیر انسانی است." },
+      { q: "تعداد خوشه‌ها را از ۳ به ۴ بردیم و یک گروه کوچک جدا شد. تفسیر درست؟",
+        opts: ["حتماً گروه تازه واقعی است", "باید دید گروه تازه معنای عملی دارد یا فقط تکه‌ای از گروه قبلی است", "مدل خراب شده", "باید همیشه بیشترین خوشه را گرفت"], a: 1,
+        why: "تعداد درست خوشه را داده به‌تنهایی نمی‌گوید؛ گروه باید برای تصمیم معنا داشته باشد." },
+      { q: "کدام کاربرد خوشه‌بندی در کارخانه است؟",
+        opts: ["پیش‌بینی دمای ذوب", "شناخت رژیم‌های کاری مصرف انرژی", "قبول ذوب", "توالی ذوب‌ها"], a: 1,
+        why: "رژیم‌های مصرف برچسب آماده ندارند؛ خوشه‌بندی آن‌ها را از دل داده بیرون می‌کشد." } ] },
+
+  { n: 7, title: "شبکه عصبی", example: "دمای پایان ذوب کوره قوس", minutes: 11, level: "پیشرفته",
+    twin: "eaf", twinName: "دوقلوی فولادسازی",
+    body: "<div class='card'><h3>حالا که مفاهیم جا افتاده، شبکه عصبی جادو نیست</h3>" +
+      "<p>شبکه عصبی همان پیش‌بینی عدد درس چهارم است، با رابطه‌های پیچیده‌تر: به جای یک خط، شبکه‌ای از اتصال‌های وزن‌دار که از سابقه شکل می‌گیرد. ورودی‌ها شرایط شارژ و ذوب‌اند و خروجی دمای پایان ذوب.</p>" +
+      "<p>در آزمایشگاه پایین، آموزش شبکه را قدم‌به‌قدم جلو ببرید: از وزن‌های تصادفی شروع می‌کند، روی ذوب‌های آموزشی تمرین می‌کند و در پایان با ذوب‌های ندیده امتحان می‌شود. همان مسیر درس‌های قبل است: داده، الگو، پیش‌بینی و سنجش روی داده ندیده.</p>" +
+      "<ul><li><b>وزن:</b> قدرت و جهت اثر هر اتصال؛ چیزی که در آموزش شکل می‌گیرد.</li>" +
+      "<li><b>دور آموزش:</b> یک بار مرور همه ذوب‌های آموزشی و یک اصلاح کوچک روی وزن‌ها.</li>" +
+      "<li><b>ذوب ندیده:</b> ذوبی که در آموزش نبوده؛ امتحان واقعی شبکه.</li></ul></div>",
+    quiz: [
+      { q: "شبکه عصبی در این درس چه کاری می‌کند؟",
+        opts: ["دسته‌بندی قبول/برگشت", "پیش‌بینی عدد دمای پایان ذوب از شرایط شارژ", "خوشه‌بندی روزها", "چیدن توالی"], a: 1,
+        why: "خروجی یک عدد است؛ شبکه عصبی اینجا شکل پیچیده‌تر همان رگرسیون درس چهارم است." },
+      { q: "در شروع آموزش، وزن‌ها تصادفی‌اند و خطا زیاد است. این یعنی چه؟",
+        opts: ["شبکه خراب است", "طبیعی است؛ آموزش یعنی اصلاح تدریجی همین وزن‌ها با هر دور مرور داده", "باید داده را عوض کرد", "شبکه عصبی به درد کارخانه نمی‌خورد"], a: 1,
+        why: "یادگیری شبکه همین اصلاح‌های کوچک پی‌درپی است؛ خطای اول معیار قضاوت نیست." },
+      { q: "چرا ذوب‌های آزمون را از آموزش کنار گذاشته‌ایم؟",
+        opts: ["برای کم کردن داده", "تا بفهمیم شبکه واقعاً یاد گرفته یا فقط ذوب‌های آموزشی را حفظ کرده", "چون آن ذوب‌ها خراب‌اند", "برای سرعت آموزش"], a: 1,
+        why: "امتحان روی داده ندیده تنها سنجش صادقانه است؛ درس نهم همین را کامل می‌کند." },
+      { q: "خطای شبکه روی ذوب‌های آموزشی خیلی کم ولی روی ذوب‌های ندیده زیاد است. یعنی چه؟",
+        opts: ["شبکه عالی است", "شبکه حفظ کرده، یاد نگرفته است", "داده آزمون اشتباه است", "باید دور آموزش را بیشتر کرد"], a: 1,
+        why: "شکاف آموزش و آزمون نشانه حفظ کردن است؛ مدل به ذوب تازه تعمیم نمی‌دهد." } ] },
+
+  { n: 8, title: "بهینه‌سازی", example: "توالی ذوب‌ها در برنامه‌ریزی تولید", minutes: 8, level: "پیشرفته",
+    twin: "planning", twinName: "دوقلوی برنامه‌ریزی تولید",
+    body: "<div class='card'><h3>گاهی سؤال «چقدر» نیست، «با چه ترتیبی» است</h3>" +
+      "<p>برنامه امروز چند ده ذوب با گریدهای مختلف است. هر بار گرید عوض شود، خط می‌ایستد: تعویض تاندیش، شست‌وشو و تنظیم دوباره. بهینه‌سازی یعنی از میان چیدمان‌های بسیار زیاد، ترتیبی را پیدا کنیم که مجموع توقف تعویض کمینه شود.</p>" +
+      "<p>در آزمایشگاه پایین، ماژول برنامه‌ریزی توالی دستی را با توالی بهینه مقایسه می‌کند. هزینه تعویض گرید را عوض کنید و ببینید جواب بهینه چطور جابه‌جا می‌شود.</p>" +
+      "<ul><li><b>بهینه‌سازی:</b> پیدا کردن بهترین چیدمان از میان گزینه‌های بسیار، با یک معیار روشن.</li>" +
+      "<li><b>تابع هدف:</b> همان معیار؛ این‌جا مجموع دقیقه توقف تعویض.</li>" +
+      "<li><b>محدودیت:</b> قیدهای واقعی مثل موعد تحویل و ظرفیت خط که جواب باید رعایت کند.</li></ul></div>",
+    quiz: [
+      { q: "در توالی ذوب‌ها، تابع هدف چیست؟",
+        opts: ["تعداد ذوب‌ها", "مجموع توقف تعویض گرید که باید کمینه شود", "دمای ذوب", "سرعت ریخته‌گری"], a: 1,
+        why: "بهینه‌سازی بدون معیار روشن معنا ندارد؛ این‌جا معیار دقیقه‌های توقف تعویض است." },
+      { q: "توالی بهینه ذوب‌های هم‌گرید را کنار هم چیده است. چرا؟",
+        opts: ["برای زیبایی برنامه", "چون هر تعویض گرید توقف دارد و کنار هم چیدن هم‌گریدها تعویض را کم می‌کند", "چون کوره این‌طور دوست دارد", "تصادفی است"], a: 1,
+        why: "همان منطق انجام کارهای هم‌جنس پشت سر هم است تا ابزار عوض نکنیم." },
+      { q: "جواب بهینه یک سفارش فوری را دیر تحویل می‌دهد. مشکل کجاست؟",
+        opts: ["مدل خراب است", "محدودیت موعد تحویل در مسئله گذاشته نشده بود", "ذوب‌ها زیادند", "باید توالی دستی را گرفت"], a: 1,
+        why: "بهینه‌سازی فقط همان چیزی را رعایت می‌کند که به‌عنوان محدودیت گفته‌ایم." },
+      { q: "تفاوت بهینه‌سازی با پیش‌بینی چیست؟",
+        opts: ["هیچ", "پیش‌بینی می‌گوید چه می‌شود؛ بهینه‌سازی می‌گوید چه کار کنیم", "بهینه‌سازی داده نمی‌خواهد", "پیش‌بینی همیشه دقیق‌تر است"], a: 1,
+        why: "مدل پیش‌بینی آینده را حدس می‌زند؛ بهینه‌سازی از میان انتخاب‌ها بهترین اقدام را می‌چیند." } ] },
+
+  { n: 9, title: "سنجش درستی مدل و داده ندیده", example: "از کجا بفهمیم مدل واقعاً یاد گرفته", minutes: 9, level: "پیشرفته",
+    twin: "cast", twinName: "دوقلوی ریخته‌گری پیوسته",
+    body: "<div class='card'><h3>مدل را با امتحانی بسنجید که ندیده است</h3>" +
+      "<p>هر مدلی روی داده‌ای که از آن یاد گرفته خوب به نظر می‌رسد؛ مثل دانش‌آموزی که سؤال‌های امتحان را از قبل دیده باشد. سنجش صادقانه یعنی بخشی از داده را از اول کنار بگذاریم، مدل هرگز آن را نبیند و در پایان فقط روی همان بخش امتحان شود.</p>" +
+      "<p>در آزمایشگاه پایین، ماژول ریخته‌گری عمق درخت تصمیم پیش‌بینی عیب تختال را عوض می‌کند. عمق را زیاد کنید و ببینید دقت آموزش بالا می‌رود ولی دقت آزمون چه می‌شود؛ این همان حفظ کردن به جای یاد گرفتن است.</p>" +
+      "<ul><li><b>داده آموزش:</b> بخشی که مدل از آن یاد می‌گیرد.</li>" +
+      "<li><b>داده آزمون یا ندیده:</b> بخشی که کنار گذاشته شده تا مدل صادقانه امتحان شود.</li>" +
+      "<li><b>بیش‌برازش:</b> مدل داده آموزش را حفظ کرده و روی داده تازه ضعیف است.</li></ul></div>",
+    quiz: [
+      { q: "دقت مدل روی داده آموزش ۹۸٪ و روی داده ندیده ۷۱٪ است. نتیجه؟",
+        opts: ["مدل عالی است", "مدل حفظ کرده و روی داده تازه قابل اعتماد نیست", "داده آزمون خراب است", "باید داده آموزش را بیشتر حفظ کند"], a: 1,
+        why: "شکاف بزرگ آموزش و آزمون یعنی بیش‌برازش؛ عدد واقعی کیفیت مدل همان ۷۱٪ است." },
+      { q: "چرا داده آزمون را از اول کنار می‌گذاریم؟",
+        opts: ["برای کم کردن حجم داده", "تا مدل آن را ندیده باشد و سنجش صادقانه باشد", "چون آن داده بی‌کیفیت است", "برای سرعت"], a: 1,
+        why: "اگر مدل داده آزمون را در آموزش دیده باشد، امتحانش تقلب است و عددش دروغ." },
+      { q: "عمق درخت را زیاد کردیم و دقت آزمون پایین آمد. چه شده؟",
+        opts: ["مدل ساده‌تر شده", "درخت سؤال‌های ریز حفظی پرسیده و الگوی واقعی را گم کرده", "داده عوض شده", "خطا از نمودار است"], a: 1,
+        why: "پیچیدگی زیاد یعنی حفظ جزئیات داده آموزش، نه یاد گرفتن الگوی قابل تعمیم." },
+      { q: "مدیر می‌پرسد «از کجا معلوم این مدل در کارخانه واقعی جواب می‌دهد؟» پاسخ درست؟",
+        opts: ["چون روی داده آموزش دقیق است", "چون روی داده ندیده سنجیده شده و خطایش معلوم است", "چون شبکه عصبی است", "چون نمودارش زیباست"], a: 1,
+        why: "اعتماد از سنجش روی داده ندیده و خطای معلوم می‌آید، نه از اسم روش." } ] },
+
+  { n: 10, title: "از مدل تا تصمیم سازمانی", example: "مالک داده، اعتماد به خروجی و دخالت انسان", minutes: 8, level: "پیشرفته",
+    twin: null, twinName: "نمای کلی کارخانه",
+    body: "<div class='card'><h3>مدل خوب کافی نیست؛ تصمیم خوب لازم است</h3>" +
+      "<p>مدلی که در آزمایشگاه جواب می‌دهد، در سازمان با سه سؤال روبه‌رو می‌شود: داده‌اش مال کیست و چه کسی کیفیتش را تضمین می‌کند؟ خروجی‌اش را چه کسی و با چه حدی از اعتماد مبنای اقدام می‌گذارد؟ و کجا انسان باید دخالت کند و جلوی مدل بایستد؟</p>" +
+      "<p>قاعده عملی این است: هر مدل یک مالک داده، یک مالک تصمیم و یک حد دخالت انسانی داشته باشد. پیش‌بینی درجه فلزی‌شدن راهنمای اپراتور است، نه جایگزین قضاوتش؛ قبول ذوب با مدل پیشنهاد می‌شود ولی مسئولیت نهایی با انسان است.</p>" +
+      "<ul><li><b>مالک داده:</b> کسی که مسئول درستی و به‌روز بودن داده ورودی مدل است.</li>" +
+      "<li><b>اعتماد به خروجی:</b> اقدام بر اساس مدل فقط در دامنه‌ای که سنجیده شده و خطایش معلوم است.</li>" +
+      "<li><b>دخالت انسان:</b> نقطه‌ای که انسان می‌تواند و باید خروجی مدل را رد کند.</li></ul></div>" +
+      "<div class='card'><h3>چک‌لیست آماده‌سازی یک مدل برای کارخانه</h3>" +
+      "<p>هر مورد را که برای کارخانه خودتان روشن می‌دانید علامت بزنید؛ هرچه کامل‌تر، مدل آماده‌تر.</p>" +
+      "<div class='check-list' id='govCheck'></div>" +
+      "<p id='govMsg' style='margin-block-start:.8rem'></p></div>",
+    quiz: [
+      { q: "مدل پیش‌بینی عیب تختال آماده است ولی معلوم نیست داده ورودی‌اش را چه کسی به‌روز نگه می‌دارد. این یعنی چه؟",
+        opts: ["مشکلی نیست", "مالک داده ندارد و دیر یا زود با داده کهنه تصمیم اشتباه می‌دهد", "مدل خودش داده را می‌سازد", "فقط گزارشش ناقص است"], a: 1,
+        why: "بدون مالک داده، کیفیت ورودی بی‌صاحب می‌ماند و خروجی مدل بی‌صدا خراب می‌شود." },
+      { q: "مدل ذوبی را قبول پیشنهاد داده ولی اپراتور باتجربه نشانه خرابی می‌بیند. برخورد درست؟",
+        opts: ["مدل همیشه حق دارد", "انسان دخالت می‌کند، ذوب بررسی می‌شود و مورد برای بازبینی مدل ثبت می‌شود", "اپراتور تنبیه می‌شود", "مدل خاموش می‌شود"], a: 1,
+        why: "حد دخالت انسانی از اول تعریف شده؛ اختلاف انسان و مدل داده تازه‌ای برای بهتر شدن هر دوست." },
+      { q: "مدل روی شرایط عادی کارخانه سنجیده شده. در توقف طولانی و راه‌اندازی دوباره چه کنیم؟",
+        opts: ["همان اعتماد قبلی را داشته باشیم", "اعتماد را کم کنیم؛ مدل بیرون از دامنه سنجشش است", "مدل را حذف کنیم", "خروجی را دو برابر کنیم"], a: 1,
+        why: "اعتماد به خروجی فقط در دامنه‌ای معتبر است که مدل در آن سنجیده شده." },
+      { q: "موفقیت یک مدل در سازمان با چه سنجیده می‌شود؟",
+        opts: ["دقت روی داده آموزش", "اثرش روی تصمیم و نتیجه واقعی کارخانه، با مالک و حد دخالت روشن", "پیچیدگی روشش", "زیبایی داشبوردش"], a: 1,
+        why: "مدل وسیله است؛ ارزشش در تصمیم بهتر و نتیجه کارخانه دیده می‌شود." } ] }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function fa(x) { return typeof faNum === "function" ? faNum(x) : String(x); }
+  var state = load();
+  var currentLesson = null;
+  var quizState = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) { var s = JSON.parse(raw); if (s && s.passed) return s; }
+    } catch (e) {}
+    return { passed: {}, name: "", certDate: "" };
+  }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function isPassed(n) { return !!state.passed[n]; }
+  function passedCount() { return LESSONS.filter(function (l) { return isPassed(l.n); }).length; }
+  function totalPoints() { return LESSONS.reduce(function (s, l) { return s + (state.passed[l.n] ? state.passed[l.n].points : 0); }, 0); }
+  function totalStars() { return LESSONS.reduce(function (s, l) { return s + (state.passed[l.n] ? state.passed[l.n].stars : 0); }, 0); }
+  function level() {
+    var c = passedCount();
+    if (c >= 10) return "مدیر داده‌محور";
+    if (c >= 8) return "تصمیم‌ساز داده‌محور";
+    if (c >= 5) return "تحلیل‌گر کارخانه";
+    if (c >= 2) return "آشنای داده";
+    return "تازه‌کار داده";
+  }
+  function nextLesson() {
+    for (var i = 0; i < LESSONS.length; i++) if (!isPassed(LESSONS[i].n)) return LESSONS[i].n;
+    return null;
+  }
+  function lessonAvailable(n) { return n === 1 || isPassed(n - 1); }
+  function isAreaLocked(areaId) {
+    var need = AREA_LESSON[areaId];
+    return need ? !isPassed(need) : false;
+  }
+  function starsHtml(stars) {
+    var s = "";
+    for (var i = 1; i <= 3; i++) s += "<span class='" + (i <= stars ? "" : "off") + "'>★</span>";
+    return s;
+  }
+
+  /* ---------- پیام قفل ---------- */
+  var toastTimer = null, toastLesson = null;
+  function lockMessage(areaId) {
+    var need = AREA_LESSON[areaId];
+    var a = (typeof areaById !== "undefined" && areaById[areaId]) ? areaById[areaId] : null;
+    var lesson = LESSONS[need - 1];
+    toastLesson = need;
+    $("lockToastText").textContent = "بخش «" + (a ? a.short : areaId) + "» قفل است؛ با قبولی در درس " +
+      fa(need) + " «" + lesson.title + "» باز می‌شود.";
+    $("lockToast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 9000);
+  }
+  function hideToast() { $("lockToast").classList.remove("show"); }
+
+  /* ---------- اعمال قفل روی نقشه و ناوبری ---------- */
+  function applyLocks() {
+    document.querySelectorAll("#flowNav [data-area]").forEach(function (btn) {
+      var id = btn.getAttribute("data-area");
+      var locked = isAreaLocked(id);
+      btn.classList.toggle("locked", locked);
+      var old = btn.querySelector(".lock-ic");
+      if (locked && !old) btn.insertAdjacentHTML("beforeend", LOCK_SVG);
+      if (!locked && old) old.remove();
+      btn.setAttribute("aria-label", (areaById[id] ? areaById[id].name : id) +
+        (locked ? " — قفل؛ با درس " + fa(AREA_LESSON[id]) + " باز می‌شود" : ""));
+    });
+    document.querySelectorAll("#engSvg [data-open]").forEach(function (zone) {
+      var id = zone.getAttribute("data-open");
+      var locked = isAreaLocked(id);
+      zone.classList.toggle("locked", locked);
+      var tag = zone.querySelector(".zone-lock-txt");
+      if (locked && !tag) {
+        try {
+          var bb = zone.getBBox();
+          var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("class", "zone-lock-txt");
+          t.setAttribute("x", bb.x + bb.width / 2);
+          t.setAttribute("y", bb.y + bb.height - 12);
+          t.setAttribute("text-anchor", "middle");
+          t.textContent = "قفل — درس " + fa(AREA_LESSON[id]);
+          zone.appendChild(t);
+        } catch (e) {}
+      }
+      if (!locked && tag) tag.remove();
+    });
+  }
+
+  /* ---------- صفحه اصلی: پیشرفت و کارت درس‌ها ---------- */
+  function renderHome() {
+    var c = passedCount(), nxt = nextLesson();
+    $("progressBox").innerHTML =
+      "<div class='pb-item'><span class='pb-label'>سطح شما</span><span class='pb-value hot'>" + level() + "</span></div>" +
+      "<div class='pb-item'><span class='pb-label'>امتیاز</span><span class='pb-value num'>" + fa(totalPoints()) + " از " + fa(1000) + "</span></div>" +
+      "<div class='pb-item'><span class='pb-label'>ستاره‌ها</span><span class='pb-value num'>" + fa(totalStars()) + " از " + fa(30) + "</span></div>" +
+      "<div class='pb-item'><span class='pb-label'>درس گذرانده</span><span class='pb-value num'>" + fa(c) + " از " + fa(10) + "</span></div>" +
+      "<div class='progress-track' role='progressbar' aria-label='پیشرفت مسیر' aria-valuemin='0' aria-valuemax='10' aria-valuenow='" + c + "'>" +
+      "<div class='progress-fill' style='inline-size:" + (c * 10) + "%'></div></div>" +
+      (nxt ? "<button type='button' class='btn' id='continueBtn'>ادامه از جایی که ماندی — درس " + fa(nxt) + "</button>"
+           : "<button type='button' class='btn' id='continueBtn'>دیدن گواهی آموزشی</button>") +
+      "<button type='button' class='btn danger-ghost' id='resetBtn'>شروع دوباره مسیر</button>";
+    $("continueBtn").addEventListener("click", function () {
+      if (nxt) openLesson(nxt); else openCert();
+    });
+    $("resetBtn").addEventListener("click", function () { $("resetModal").classList.add("show"); });
+    $("doorLearnGo").textContent = nxt
+      ? (c === 0 ? "شروع درس اول ←" : "ادامه از درس " + fa(nxt) + " ←")
+      : "مسیر تمام شده — دیدن گواهی ←";
+
+    $("certBanner").innerHTML = c >= 10
+      ? "<div class='cert-banner'><div style='flex:1 1 280px'><h3>مسیر تمام شد؛ گواهی آموزشی شما آماده است</h3>" +
+        "<p>هر ده درس را گذرانده‌اید. نامتان را روی گواهی بنویسید و چاپ یا دانلودش کنید.</p></div>" +
+        "<button type='button' class='btn' id='certOpenBtn'>صدور گواهی</button></div>"
+      : "";
+    var cob = $("certOpenBtn");
+    if (cob) cob.addEventListener("click", openCert);
+
+    $("lessonGrid").innerHTML = LESSONS.map(function (l) {
+      var done = isPassed(l.n), avail = lessonAvailable(l.n);
+      var status = done ? "<span class='lc-status done'>انجام‌شده</span>"
+        : avail ? "<span class='lc-status current'>در حال انجام</span>"
+        : "<span class='lc-status locked'>قفل</span>";
+      var rec = state.passed[l.n];
+      return "<button type='button' class='lesson-card" + (done ? " done" : avail ? " current" : " locked") +
+        "' data-lesson='" + l.n + "'>" +
+        "<span class='lc-top'><span class='lc-num num'>" + fa(l.n) + "</span>" + status + "</span>" +
+        "<h3>" + l.title + "</h3>" +
+        "<span class='lc-example'>مثال کارخانه: " + l.example + "</span>" +
+        "<span class='lc-meta'><span>حدود " + fa(l.minutes) + " دقیقه</span><span>سطح: " + l.level + "</span>" +
+        "<span class='lc-stars' aria-label='ستاره‌های گرفته‌شده'>" + starsHtml(rec ? rec.stars : 0) + "</span>" +
+        "<span class='lc-points num'>" + fa(rec ? rec.points : 0) + " امتیاز</span>" +
+        (rec ? "" : "<span>آزمون ۴ پرسشی — قبولی با ۷۵٪</span>") +
+        "</span></button>";
+    }).join("");
+    document.querySelectorAll("#lessonGrid [data-lesson]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var n = +btn.getAttribute("data-lesson");
+        if (!lessonAvailable(n)) {
+          toastLesson = n - 1;
+          $("lockToastText").textContent = "درس " + fa(n) + " قفل است؛ اول درس " + fa(n - 1) +
+            " «" + LESSONS[n - 2].title + "» را با دست‌کم ۷۵٪ بگذرانید.";
+          $("lockToast").classList.add("show");
+          clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 9000);
+          return;
+        }
+        openLesson(n);
+      });
+    });
+    applyLocks();
+  }
+
+  /* ---------- صفحه درس ---------- */
+  function openLesson(n) {
+    if (!lessonAvailable(n)) return;
+    currentLesson = n;
+    var l = LESSONS[n - 1];
+    document.body.setAttribute("data-view", "lesson");
+    document.body.setAttribute("data-section", "");
+    document.body.setAttribute("data-current-lesson", String(n));
+    $("lessonTitle").innerHTML = "درس " + fa(n) + " <span class='accent'>—</span> " + l.title;
+    var rec = state.passed[n];
+    $("lessonMeta").innerHTML = "<span>مثال کارخانه: " + l.example + "</span><span>حدود " + fa(l.minutes) +
+      " دقیقه</span><span>سطح: " + l.level + "</span>" +
+      (rec ? "<span>بهترین نتیجه: " + fa(rec.correct) + " از " + fa(4) + " — " + fa(rec.points) + " امتیاز</span>" : "");
+    var twinBtn = l.twin
+      ? "<button type='button' class='btn ghost' id='lessonTwinBtn'>" +
+        (isAreaLocked(l.twin) ? "دوقلوی این درس (پس از قبولی باز می‌شود)" : "ورود به " + l.twinName) + "</button>"
+      : "<button type='button' class='btn ghost' id='lessonTwinBtn'>دیدن نمای کلی کارخانه</button>";
+    $("lessonBody").innerHTML = l.body +
+      "<div class='lab-note'><p><strong>صحنه این درس در کارخانه:</strong> " + l.twinName +
+      (l.twin && isAreaLocked(l.twin)
+        ? " — این بخش روی دوقلو قفل است و با قبولی در آزمون همین درس باز می‌شود."
+        : " — این بخش برای شما باز است؛ هر وقت خواستید واردش شوید.") + "</p>" + twinBtn + "</div>";
+    $("lessonTwinBtn").addEventListener("click", function () {
+      if (!l.twin) { goHome("engShell"); return; }
+      if (isAreaLocked(l.twin)) { lockMessage(l.twin); return; }
+      selectArea(l.twin, true);
+    });
+    initDemo(n);
+    renderQuiz(l);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.PlantChart) setTimeout(window.PlantChart.refreshVisible, 90);
+  }
+
+  function goHome(scrollId) {
+    document.body.removeAttribute("data-current-lesson");
+    if (typeof showOverview === "function") showOverview(false);
+    else document.body.setAttribute("data-view", "overview");
+    renderHome();
+    var el = $(scrollId || "learnPath");
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  }
+
+  /* ---------- نمایش‌های تعاملی درس‌های بدون ماژول آماده ---------- */
+  function initDemo(n) {
+    if (n === 2) {
+      var rows = [
+        ["۴۲۱۱", "۱۶۲۶", "۵۹", "—"], ["۴۲۱۲", "۱۶۲۶۰", "۶۱", "تعویض الکترود"],
+        ["۴۲۱۳", "—", "۵۷", "—"], ["۴۲۱۴", "۱۶۱۸", "۶۳", "انتظار پاتیل"],
+        ["۴۲۱۴", "۱۶۱۸", "۶۳", "انتظار پاتیل"], ["۴۲۱۵", "۱۶۳۱", "—", "—"]
+      ];
+      var draw = function (clean) {
+        $("dirtyBody").innerHTML = rows.map(function (r, i) {
+          if (clean && i === 4) return "";
+          return "<tr>" + r.map(function (c, j) {
+            var bad = c === "—" || c === "۱۶۲۶۰";
+            var val = c, cls = "";
+            if (clean && c === "۱۶۲۶۰") { val = "۱۶۲۶"; cls = "fixed"; }
+            else if (clean && c === "—" && j === 1) { val = "۱۶۲۴ (برآورد)"; cls = "fixed"; }
+            else if (clean && c === "—" && j === 2) { val = "۶۰ (میانه)"; cls = "fixed"; }
+            else if (clean && c === "—" && j === 3) { val = "ثبت نشده"; cls = "fixed"; }
+            else if (bad) cls = "bad";
+            return "<td class='" + cls + "'>" + val + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+      };
+      draw(false);
+      $("dirtyClean").addEventListener("click", function () {
+        draw(true);
+        $("dirtyMsg").textContent = "پاک‌سازی انجام شد: دمای پرت اصلاح شد، جاهای خالی با برآورد معقول و علامت روشن پر شد، ذوب تکراری حذف شد و علت توقف ثبت‌نشده همان‌طور که هست علامت خورد؛ چیزی پنهان نشد.";
+        this.disabled = true;
+      });
+    }
+    if (n === 3) {
+      var cv = $("scatterDemo"), ctx = cv.getContext("2d");
+      var rng = mulberry32(1403), pts = [];
+      for (var i = 0; i < 90; i++) {
+        var temp = 950 + rng() * 130;
+        var met = 84 + (temp - 950) * 0.055 + (rng() - 0.5) * 3.4;
+        pts.push([temp, Math.max(82, Math.min(96, met))]);
+      }
+      pts.push([1010, 84.5]);
+      var showTrend = false;
+      var drawS = function () {
+        var W = cv.width, H = cv.height, pad = 56;
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(125,157,180,.35)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad, 18); ctx.lineTo(pad, H - pad); ctx.lineTo(W - 18, H - pad); ctx.stroke();
+        ctx.fillStyle = "#b3cadd"; ctx.font = "700 15px Vazirmatn, Tahoma";
+        ctx.textAlign = "center";
+        ctx.fillText("دمای گاز احیاکننده (درجه)", W / 2, H - 14);
+        ctx.save(); ctx.translate(18, H / 2); ctx.rotate(-Math.PI / 2);
+        ctx.fillText("درجه فلزی‌شدن (٪)", 0, 0); ctx.restore();
+        var X = function (t) { return pad + (t - 940) / 150 * (W - pad - 30); };
+        var Y = function (m) { return H - pad - (m - 82) / 15 * (H - pad - 36); };
+        if (showTrend) {
+          ctx.strokeStyle = "#ffb25e"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(X(950), Y(84)); ctx.lineTo(X(1080), Y(91.2)); ctx.stroke();
+        }
+        pts.forEach(function (p, idx) {
+          ctx.fillStyle = idx === pts.length - 1 ? "#f0524f" : "#5db9dc";
+          ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), idx === pts.length - 1 ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+      };
+      drawS();
+      $("scatterTrend").addEventListener("click", function () {
+        showTrend = !showTrend;
+        this.setAttribute("aria-pressed", showTrend ? "true" : "false");
+        this.textContent = showTrend ? "پنهان کردن خط روند" : "نمایش خط روند";
+        drawS();
+        $("scatterMsg").textContent = showTrend
+          ? "خط روند شیب رو به بالا دارد: گاز داغ‌تر با درجه فلزی‌شدن بالاتر همراه است. نقطه قرمز دور از نوار، نمونه پرت است و باید بررسی شود؛ درس بعد همین خط را به عدد پیش‌بینی تبدیل می‌کند."
+          : "";
+      });
+    }
+    if (n === 10) {
+      var items = [
+        "مالک داده مشخص است و کیفیت ورودی مدل را تضمین می‌کند",
+        "مدل روی داده ندیده سنجیده شده و خطایش معلوم است",
+        "دامنه اعتماد به خروجی روشن است؛ بیرون از آن، اقدام خودکار نداریم",
+        "حد دخالت انسان تعریف شده و اپراتور می‌تواند خروجی را رد کند",
+        "اختلاف انسان و مدل ثبت و برای بازبینی مدل استفاده می‌شود",
+        "اثر مدل روی نتیجه واقعی کارخانه پایش می‌شود، نه فقط دقتش"
+      ];
+      $("govCheck").innerHTML = items.map(function (t, i) {
+        return "<button type='button' class='check-item' data-gov='" + i + "' aria-pressed='false'>" +
+          "<span class='box'></span><span>" + t + "</span></button>";
+      }).join("");
+      var update = function () {
+        var on = document.querySelectorAll(".check-item.on").length;
+        $("govMsg").textContent = on === items.length
+          ? "هر شش مورد روشن است؛ چنین مدلی آماده ورود به تصمیم سازمانی است."
+          : fa(on) + " از " + fa(items.length) + " مورد روشن است؛ موردهای باقی‌مانده همان جاهایی‌اند که مدل در سازمان زمین می‌خورد.";
+      };
+      document.querySelectorAll("[data-gov]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var on = btn.classList.toggle("on");
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.querySelector(".box").textContent = on ? "✓" : "";
+          update();
+        });
+      });
+      update();
+    }
+  }
+
+  /* ---------- آزمون ---------- */
+  function renderQuiz(l) {
+    quizState = { lesson: l.n, answered: 0, correct: 0, done: false };
+    $("quizTitle").textContent = "آزمون پایان درس " + fa(l.n) + " — " + l.title;
+    $("quizResult").className = "quiz-result";
+    $("quizResult").innerHTML = "";
+    $("quizBody").innerHTML = l.quiz.map(function (q, qi) {
+      return "<div class='quiz-q' data-q='" + qi + "'><h4>" + fa(qi + 1) + ". " + q.q + "</h4>" +
+        "<div class='quiz-opts'>" + q.opts.map(function (o, oi) {
+          return "<button type='button' class='quiz-opt' data-q='" + qi + "' data-o='" + oi + "'>" + o + "</button>";
+        }).join("") + "</div><div class='quiz-fb' id='fb-" + qi + "' aria-live='polite'></div></div>";
+    }).join("");
+    document.querySelectorAll(".quiz-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () { answer(l, +btn.getAttribute("data-q"), +btn.getAttribute("data-o")); });
+    });
+  }
+  function answer(l, qi, oi) {
+    var q = l.quiz[qi];
+    var box = document.querySelector(".quiz-q[data-q='" + qi + "']");
+    if (!box || box.getAttribute("data-done")) return;
+    box.setAttribute("data-done", "1");
+    var ok = oi === q.a;
+    box.querySelectorAll(".quiz-opt").forEach(function (b) {
+      b.disabled = true;
+      var bo = +b.getAttribute("data-o");
+      if (bo === q.a) b.classList.add("correct");
+      else if (bo === oi) b.classList.add("wrong");
+    });
+    var fb = $("fb-" + qi);
+    fb.className = "quiz-fb show " + (ok ? "ok" : "bad");
+    fb.textContent = (ok ? "درست است. " : "درست نیست. ") + q.why;
+    quizState.answered++;
+    if (ok) quizState.correct++;
+    if (quizState.answered === l.quiz.length) finishQuiz(l);
+  }
+  function finishQuiz(l) {
+    var correct = quizState.correct, total = l.quiz.length;
+    var pct = Math.round(correct / total * 100);
+    var pass = correct / total >= 0.75;
+    var points = correct * 25;
+    var stars = correct === 4 ? 3 : correct === 3 ? 2 : 0;
+    var res = $("quizResult");
+    if (pass) {
+      var prev = state.passed[l.n];
+      if (!prev || points > prev.points) {
+        state.passed[l.n] = { correct: correct, points: points, stars: stars };
+      }
+      if (passedCount() >= 10 && !state.certDate) {
+        state.certDate = new Date().toISOString();
+      }
+      save();
+      var unlocked = Object.keys(AREA_LESSON).filter(function (a) { return AREA_LESSON[a] === l.n; })
+        .map(function (a) { return areaById[a] ? areaById[a].short : a; });
+      var nxt = nextLesson();
+      res.className = "quiz-result show pass";
+      res.innerHTML = "<h3>قبول شدید — " + fa(correct) + " از " + fa(total) + " (" + fa(pct) + "٪)</h3>" +
+        "<p>" + fa(points) + " امتیاز و " + fa(stars) + " ستاره گرفتید؛ سطح شما حالا «" + level() + "» است." +
+        (unlocked.length ? " بخش‌های «" + unlocked.join("»، «") + "» روی دوقلوی کارخانه باز شدند." : "") +
+        (nxt ? " درس " + fa(nxt) + " هم باز شد." : " هر ده درس تمام شد؛ گواهی آموزشی آماده صدور است.") + "</p>" +
+        "<div class='quiz-actions'>" +
+        (nxt ? "<button type='button' class='btn' id='quizNext'>درس بعدی ←</button>"
+             : "<button type='button' class='btn' id='quizNext'>صدور گواهی آموزشی</button>") +
+        (l.twin ? "<button type='button' class='btn ghost' id='quizTwin'>ورود به " + l.twinName + "</button>" : "") +
+        "<button type='button' class='btn ghost' id='quizRetry'>تلاش دوباره برای امتیاز بیشتر</button>" +
+        "<button type='button' class='btn ghost' id='quizHome'>بازگشت به مسیر</button></div>";
+      $("quizNext").addEventListener("click", function () { if (nxt) openLesson(nxt); else openCert(); });
+    } else {
+      res.className = "quiz-result show fail";
+      res.innerHTML = "<h3>هنوز قبول نشده‌اید — " + fa(correct) + " از " + fa(total) + " (" + fa(pct) + "٪)</h3>" +
+        "<p>برای باز شدن مرحله بعد دست‌کم ۳ پاسخ درست از ۴ (۷۵٪) لازم است. توضیح هر پرسش را بخوانید و دوباره تلاش کنید؛ جریمه‌ای در کار نیست.</p>" +
+        "<div class='quiz-actions'><button type='button' class='btn' id='quizRetry'>تلاش دوباره</button>" +
+        "<button type='button' class='btn ghost' id='quizHome'>بازگشت به مسیر</button></div>";
+    }
+    var qt = $("quizTwin");
+    if (qt) qt.addEventListener("click", function () { selectArea(l.twin, true); });
+    $("quizRetry").addEventListener("click", function () { renderQuiz(l); });
+    $("quizHome").addEventListener("click", function () { goHome("learnPath"); });
+    renderHome();
+  }
+
+  /* ---------- گواهی ---------- */
+  function certDateFa() {
+    var d = state.certDate ? new Date(state.certDate) : new Date();
+    try {
+      return d.toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran", day: "numeric", month: "long", year: "numeric" });
+    } catch (e) { return d.toLocaleDateString("fa-IR"); }
+  }
+  function renderCert() {
+    $("certName").value = state.name || "";
+    $("certNameOut").textContent = state.name || "نام شما";
+    $("certScore").textContent = fa(totalPoints()) + " از " + fa(1000);
+    $("certStars").textContent = fa(totalStars()) + " از " + fa(30);
+    $("certLevel").textContent = level();
+    $("certDate").textContent = certDateFa();
+    $("certLessons").innerHTML = LESSONS.map(function (l) {
+      return "<span>" + fa(l.n) + ". " + l.title + "</span>";
+    }).join("");
+  }
+  function openCert() {
+    if (passedCount() < 10) { goHome("learnPath"); return; }
+    document.body.setAttribute("data-view", "cert");
+    document.body.setAttribute("data-section", "");
+    document.body.removeAttribute("data-current-lesson");
+    renderCert();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function downloadCert() {
+    var name = state.name || "نام شما";
+    var html = "<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'>" +
+      "<title>گواهی پایان مسیر علم داده</title><style>" +
+      "body{font-family:Tahoma,sans-serif;background:#060e17;color:#eef6fb;margin:0;padding:32px}" +
+      ".cert{max-width:820px;margin:auto;text-align:center;border:2px solid #f7bd45;border-radius:18px;" +
+      "padding:44px 36px;background:linear-gradient(165deg,#10263c,#0a1a2b)}" +
+      ".k{color:#f7bd45;font-weight:900}h1{margin:10px 0}.name{font-size:34px;font-weight:900;color:#ffb25e;margin:22px 0 6px}" +
+      ".line{width:min(420px,80%);height:1px;margin:auto;background:linear-gradient(90deg,transparent,#f7bd45,transparent)}" +
+      "p{color:#b3cadd;line-height:2}.stats{display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:center;margin-top:24px}" +
+      ".stats b{display:block;font-size:22px}.stats span{color:#7d9db4;font-size:13px;font-weight:700}" +
+      ".lessons{margin-top:24px;color:#b3cadd;line-height:2.1;font-size:14px}</style></head><body>" +
+      "<div class='cert'><div class='k'>کارخانه هوشمند — دوقلوی دیجیتال آموزشی</div>" +
+      "<h1>گواهی پایان مسیر علم داده</h1>" +
+      "<p>این گواهی به پاس گذراندن هر ده درس مسیر یادگیری علم داده و قبولی در آزمون همه درس‌ها صادر می‌شود.</p>" +
+      "<div class='name'>" + name.replace(/</g, "&lt;") + "</div><div class='line'></div>" +
+      "<p>از شناخت داده و پاک‌سازی آن تا رگرسیون، درخت تصمیم، خوشه‌بندی، شبکه عصبی، بهینه‌سازی، سنجش مدل روی داده ندیده و تصمیم سازمانی — همه روی مسئله‌های واقعی کارخانه تختال فولادی.</p>" +
+      "<div class='stats'><div><span>امتیاز نهایی</span><b>" + fa(totalPoints()) + " از " + fa(1000) + "</b></div>" +
+      "<div><span>ستاره‌ها</span><b>" + fa(totalStars()) + " از " + fa(30) + "</b></div>" +
+      "<div><span>سطح</span><b>" + level() + "</b></div>" +
+      "<div><span>تاریخ صدور</span><b>" + certDateFa() + "</b></div></div>" +
+      "<div class='lessons'>" + LESSONS.map(function (l) { return fa(l.n) + ". " + l.title; }).join(" &nbsp;·&nbsp; ") + "</div>" +
+      "<p style='margin-top:26px;font-size:13px'>داده‌های آموزشی شبیه‌سازی‌شده‌اند.</p></div></body></html>";
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "گواهی-مسیر-علم-داده.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  /* ---------- ریست ---------- */
+  function resetAll() {
+    state = { passed: {}, name: "", certDate: "" };
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    save();
+    $("resetModal").classList.remove("show");
+    goHome("learnPath");
+  }
+
+  /* ---------- راه‌اندازی ---------- */
+  function init() {
+    $("doorLearn").addEventListener("click", function () {
+      var nxt = nextLesson();
+      if (nxt) openLesson(nxt); else openCert();
+    });
+    $("doorMap").addEventListener("click", function () {
+      $("factoryMap").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("lessonBack").addEventListener("click", function () { goHome("learnPath"); });
+    $("lessonBack2").addEventListener("click", function () { goHome("learnPath"); });
+    $("certBack").addEventListener("click", function () { goHome("learnPath"); });
+    $("lockToastClose").addEventListener("click", hideToast);
+    $("lockToastGo").addEventListener("click", function () {
+      hideToast();
+      if (toastLesson && lessonAvailable(toastLesson)) openLesson(toastLesson);
+      else goHome("learnPath");
+    });
+    $("resetCancel").addEventListener("click", function () { $("resetModal").classList.remove("show"); });
+    $("resetConfirm").addEventListener("click", resetAll);
+    $("resetModal").addEventListener("click", function (e) {
+      if (e.target === this) this.classList.remove("show");
+    });
+    var applyName = function () {
+      state.name = $("certName").value.trim();
+      save(); renderCert();
+    };
+    $("certApply").addEventListener("click", applyName);
+    $("certName").addEventListener("input", applyName);
+    $("certDownload").addEventListener("click", downloadCert);
+    renderHome();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  return {
+    lessons: LESSONS,
+    isAreaLocked: isAreaLocked,
+    lockMessage: lockMessage,
+    openLesson: openLesson,
+    openCert: openCert,
+    reset: resetAll,
+    refresh: function () { renderHome(); },
+    getState: function () {
+      return { passed: passedCount(), points: totalPoints(), stars: totalStars(),
+        level: level(), next: nextLesson(), raw: JSON.parse(JSON.stringify(state)) };
+    }
+  };
+})();
+
+/* بازگشت به نمای کلی، قفل‌ها و کارت‌ها را تازه می‌کند */
+(function () {
+  var origShow = showOverview;
+  showOverview = function (scroll) {
+    document.body.removeAttribute("data-current-lesson");
+    origShow(scroll);
+    SmartLearn.refresh();
+  };
 })();
 </script>
 
